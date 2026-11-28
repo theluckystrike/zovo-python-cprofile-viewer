@@ -1,0 +1,3 @@
+main (app/main.py:12);serve (app/http.py:48);compute_matrix (/Users/dev/app/pricing.py:142) 620
+main (app/main.py:12);serve (app/http.py:48);threading.Lock.acquire (threading.py:290) 240
+main (app/main.py:12);serve (app/http.py:48);format_currency (app/fmt.py:39) 140

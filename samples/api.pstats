@@ -1,0 +1,13 @@
+         412890 function calls (398120 primitive calls) in 2.418 seconds
+
+   Ordered by: internal time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      420    0.912    0.002    1.140    0.003 /Users/dev/billing/engine/pricing.py:142(compute_invoice_matrix)
+   185400    0.428    0.000    0.428    0.000 app/serializers/decimal_fmt.py:39(format_currency)
+    12000/1500    0.295    0.000    0.610    0.000 app/rules/evaluator.py:88(eval_rule_tree)
+       84    0.340    0.004    0.340    0.004 {method 'acquire' of '_thread.lock' objects}
+       18    0.195    0.011    0.210    0.012 /home/ci/app/cache/loader.py:51(pickle.loads)
+       12    0.148    0.012    0.148    0.012 {built-in method time.sleep}
+        1    0.055    0.055    2.418    2.418 app/server/wsgi.py:24(handle_request)
+      250    0.045    0.000    0.062    0.000 app/db/session.py:114(fetch_rows)

@@ -1,0 +1,287 @@
+{
+  "name": "zovo-python-cprofile-viewer",
+  "displayName": "Python Profile & Trace Viewer",
+  "description": "Inspect Python cProfile .pstats, .prof, py-spy .pyspy and tracemalloc .pytrace files offline: hot functions, self time, call storms, GIL waits and memory leaks.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-python-cprofile-viewer"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-python-cprofile-viewer/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-python-cprofile-viewer#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "python",
+    "cprofile",
+    "pstats",
+    "py-spy",
+    "tracemalloc",
+    "profiler",
+    "performance",
+    "memory",
+    "trace",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-pyprofile.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-pyprofile.viewer",
+        "displayName": "Python Profile & Trace Viewer",
+        "selector": [
+          { "filenamePattern": "*.pstats" },
+          { "filenamePattern": "*.prof" },
+          { "filenamePattern": "*.pyspy" },
+          { "filenamePattern": "*.pytrace" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoPyProfile.openWith",
+        "title": "Open in Python Profile & Trace Viewer",
+        "category": "Python Profile & Trace Viewer",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "zovoPyProfile.openSample",
+        "title": "Open the Sample .pstats",
+        "category": "Python Profile & Trace Viewer"
+      },
+      {
+        "command": "zovoPyProfile.openWalkthrough",
+        "title": "Get Started",
+        "category": "Python Profile & Trace Viewer"
+      },
+      {
+        "command": "zovoPyProfile.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Python Profile & Trace Viewer"
+      },
+      {
+        "command": "zovoPyProfile.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Python Profile & Trace Viewer"
+      },
+      {
+        "command": "zovoPyProfile.auditPyProfile",
+        "title": "Audit Python profile or trace (Pro, 1 free try)",
+        "category": "Python Profile & Trace Viewer"
+      },
+      {
+        "command": "zovoPyProfile.diffPyProfile",
+        "title": "Compare two Python profiles (Pro, 1 free try)",
+        "category": "Python Profile & Trace Viewer"
+      },
+      {
+        "command": "zovoPyProfile.exportPyProfileInventory",
+        "title": "Export Python profile report (Pro, 1 free try)",
+        "category": "Python Profile & Trace Viewer"
+      },
+      {
+        "command": "zovoPyProfile.zovoPro.auditPyProfile",
+        "title": "Zovo Pro: Audit Python profile or trace"
+      },
+      {
+        "command": "zovoPyProfile.zovoPro.diffPyProfile",
+        "title": "Zovo Pro: Compare two Python profiles"
+      },
+      {
+        "command": "zovoPyProfile.zovoPro.exportPyProfileInventory",
+        "title": "Zovo Pro: Export Python profile report"
+      },
+      {
+        "command": "zovoPyProfile.zovoTitle.auditPyProfile",
+        "title": "Zovo Pro: Audit Python profile or trace"
+      },
+      {
+        "command": "zovoPyProfile.zovoTitle.diffPyProfile",
+        "title": "Zovo Pro: Compare two Python profiles"
+      },
+      {
+        "command": "zovoPyProfile.zovoTitle.exportPyProfileInventory",
+        "title": "Zovo Pro: Export Python profile report"
+      },
+      {
+        "command": "zovoPyProfile.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPyProfile.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPyProfile.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPyProfile.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPyProfile.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPyProfile.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPyProfile.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoPyProfile.zovoTitle.auditPyProfile",
+          "when": "activeCustomEditorId == 'zovo-pyprofile.viewer' && config.zovoPyProfile.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoPyProfile.zovoTitle.diffPyProfile",
+          "when": "activeCustomEditorId == 'zovo-pyprofile.viewer' && config.zovoPyProfile.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoPyProfile.zovoTitle.exportPyProfileInventory",
+          "when": "activeCustomEditorId == 'zovo-pyprofile.viewer' && config.zovoPyProfile.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoPyProfile.openWith",
+          "when": "resourceFilename =~ /\\.(pstats|prof|pyspy|pytrace)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoPyProfile.zovoPro.auditPyProfile",
+          "when": "resourceFilename =~ /\\.(pstats|prof|pyspy|pytrace)$/i && !explorerResourceIsFolder && config.zovoPyProfile.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoPyProfile.zovoPro.diffPyProfile",
+          "when": "resourceFilename =~ /\\.(pstats|prof|pyspy|pytrace)$/i && !explorerResourceIsFolder && config.zovoPyProfile.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoPyProfile.zovoPro.exportPyProfileInventory",
+          "when": "resourceFilename =~ /\\.(pstats|prof|pyspy|pytrace)$/i && !explorerResourceIsFolder && config.zovoPyProfile.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoPyProfile.auditPyProfile", "when": "config.zovoPyProfile.showProTools" },
+        { "command": "zovoPyProfile.diffPyProfile", "when": "config.zovoPyProfile.showProTools" },
+        { "command": "zovoPyProfile.exportPyProfileInventory", "when": "config.zovoPyProfile.showProTools" },
+        { "command": "zovoPyProfile.zovoPro.auditPyProfile", "when": "false" },
+        { "command": "zovoPyProfile.zovoPro.diffPyProfile", "when": "false" },
+        { "command": "zovoPyProfile.zovoPro.exportPyProfileInventory", "when": "false" },
+        { "command": "zovoPyProfile.zovoTitle.auditPyProfile", "when": "false" },
+        { "command": "zovoPyProfile.zovoTitle.diffPyProfile", "when": "false" },
+        { "command": "zovoPyProfile.zovoTitle.exportPyProfileInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Python Profile & Trace Viewer",
+      "properties": {
+        "zovoPyProfile.maxFileMB": {
+          "type": "number",
+          "default": 64,
+          "minimum": 1,
+          "maximum": 512,
+          "description": "Python profile and trace files up to this size open in Python Profile & Trace Viewer."
+        },
+        "zovoPyProfile.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed functions, stacks, memory allocations and findings shown on one page."
+        },
+        "zovoPyProfile.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (profile audit, profile diff and report export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoPyProfile.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Python profile files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoPyProfile.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.pyprofile.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoPyProfile.start",
+        "title": "Get started with Python Profile & Trace Viewer",
+        "description": "Inspect .pstats, .prof, .pyspy and .pytrace files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Python profile or trace file",
+            "description": "Click any .pstats, .prof, .pyspy or .pytrace file in the Explorer, or run Open in Python Profile & Trace Viewer.\n[Open the sample .pstats](command:zovoPyProfile.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A .pstats file open in the viewer showing hot Python functions, self time, call counts and findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoPyProfile.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

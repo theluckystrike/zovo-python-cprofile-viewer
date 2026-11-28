@@ -1,0 +1,4 @@
+.DS_Store
+*.vsix
+test.log
+node_modules/

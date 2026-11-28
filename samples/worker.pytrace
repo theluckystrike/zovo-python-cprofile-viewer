@@ -1,0 +1,5 @@
+[ Top 5 memory allocations ]
+/Users/dev/billing/workers/pdf_cache.py:84: size=24.6 MiB, count=142300, average=181 B
+app/ingest/dataframe.py:210: size=14.2 MiB, count=58400, average=255 B
+app/models/order.py:67: size=3.8 MiB, count=19200, average=207 B
+app/auth/session.py:42: size=420 KiB, count=1800, average=239 B
